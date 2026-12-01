@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="bg-ink">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ALORA — Discover. Borrow. Explore.</title>
+    <meta name="description"
+          content="ALORA is a digital library where books become an experience. Discover, borrow and explore." />
+    <meta name="theme-color" content="#F5F0E8" />
+
+    <!--
+      Paint the page background before any CSS or JS arrives, so the first
+      frame is already warm paper rather than the browser's flat white.
+    -->
+    <style>
+      html, body { background: #F5F0E8; margin: 0; }
+    </style>
+
+    <!-- Preconnect so the font request does not wait on DNS + TLS. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!--
+      Only the weights actually used: Playfair 400/500/600 for display and
+      quotes, Inter 300-600 for interface. Loading the full families would cost
+      several hundred KB for faces that never render.
+    -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..600;1,400..500&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet" />
+
+    <!--
+      Preload only the FIRST scene's video and poster. Preloading all five would
+      queue ~9 MB against the critical path; the intro loads each later scene
+      just before it is needed.
+    -->
+    <link rel="preload" as="image" href="/alora/poster/library-candlelight.jpg" />
+  </head>
+  <body class="bg-ink text-parchment font-sans antialiased">
+    <div id="root"></div>
+    <noscript>
+      <div style="padding:3rem;font-family:Georgia,serif;color:#211E1F;background:#F5F0E8">
+        <h1 style="letter-spacing:.4em">ALORA</h1>
+        <p style="color:#756C6B">ALORA needs JavaScript enabled to run.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

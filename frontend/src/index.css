@@ -1,0 +1,424 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================================================================
+   ALORA base layer
+   =================================================================== */
+@layer base {
+  /*
+   * THE THEME, in one place.
+   *
+   * These are the light values: warm ivory paper, charcoal text, burgundy
+   * accent. Every Tailwind colour token in tailwind.config.js reads from these
+   * variables, so the whole product is repainted from this block.
+   *
+   * Channels are space-separated RGB rather than hex so Tailwind can apply its
+   * own alpha to them - that is what makes `bg-amber/10` and `border-rust/40`
+   * work against a variable.
+   */
+  :root {
+    color-scheme: light;
+
+    /* Surfaces */
+    --c-ink: 245 240 232;          /* #F5F0E8 warm ivory - the page */
+    --c-ink-deep: 23 21 21;        /* #171515 deep charcoal - nav, scrims */
+    --c-ink-soft: 234 225 212;     /* #EAE1D4 soft parchment - bands */
+    --c-ink-card: 252 249 244;     /* #FCF9F4 cards, a step above the page */
+    --c-ink-raised: 234 225 212;   /* #EAE1D4 hover and secondary surfaces */
+    --c-ink-border: 214 204 192;   /* #D6CCC0 soft border */
+
+    /* Text */
+    --c-parchment: 33 30 31;       /* #211E1F primary   - 14.9:1 on ivory */
+    --c-mist: 117 108 107;         /* #756C6B secondary -  4.5:1 on ivory */
+    --c-faint: 120 112 110;        /* #78706E tertiary  -  4.3:1 on ivory */
+
+    /* Accent: deep burgundy, with muted wine as its lighter step */
+    --c-amber: 107 38 56;          /* #6B2638 */
+    --c-amber-bright: 154 83 99;   /* #9A5363 */
+    --c-amber-deep: 154 83 99;     /* #9A5363 - subtle borders and washes */
+    --c-amber-glow: 154 83 99;
+    --c-lavender: 126 92 99;       /* #7E5C63 muted mauve, secondary badges */
+    --c-lavender-bright: 154 83 99;
+    --c-lavender-deep: 107 38 56;
+    --c-on-accent: 245 240 232;    /* ivory, for text sitting on burgundy */
+    --c-btn-hover: 87 30 45;       /* #571E2D primary button, hovered */
+
+    /*
+     * State colours.
+     *
+     * Brick is the supplied #9A5555 exactly (4.9:1 on ivory). Sage is one step
+     * deeper than the supplied #627565, which lands at 4.35:1 - just under AA
+     * for the 0.7rem badge text it is mostly used for. Same hue, legible at
+     * the size it actually renders.
+     */
+    --c-sage: 90 108 93;           /* #5A6C5D - 5.0:1 on ivory */
+    --c-rust: 154 85 85;           /* #9A5555 - 4.9:1 on ivory */
+    --c-ochre: 126 95 54;          /* #7E5F36 - 5.8:1 on ivory */
+
+    /* Depth. Light surfaces need a whisper of shadow, not a black drop. */
+    --shadow-lift: 0 1px 2px rgba(35, 28, 24, 0.05),
+                   0 12px 32px -16px rgba(35, 28, 24, 0.18);
+    --shadow-accent: 0 8px 28px -12px rgba(107, 38, 56, 0.28);
+    --shadow-inset: inset 0 1px 0 0 rgba(255, 255, 255, 0.7);
+    --card-sheen: linear-gradient(145deg, rgba(255, 255, 255, 0.6), transparent 55%);
+    --shimmer: rgba(33, 30, 31, 0.07);
+  }
+
+  /*
+   * THE DARK HALF OF THE RHYTHM.
+   *
+   * Put `.on-dark` on any section that should read as charcoal - navigation,
+   * heroes, footers, selected panels, the cinematic auth screen - and every
+   * descendant repaints itself: text becomes ivory, cards become charcoal,
+   * borders lift, the accent moves from burgundy to the wine that survives on
+   * a dark ground. No component needs a dark variant.
+   *
+   * It sets colours only, never a background, because some dark sections sit
+   * over video and must stay transparent. Pair it with `bg-ink`, `bg-ink-deep`
+   * or `bg-ink-card` as the section requires.
+   */
+  .on-dark {
+    color-scheme: dark;
+
+    --c-ink: 23 21 21;             /* #171515 */
+    --c-ink-deep: 16 14 14;        /* #100E0E */
+    --c-ink-soft: 30 27 27;        /* #1E1B1B */
+    --c-ink-card: 34 31 31;        /* #221F1F */
+    --c-ink-raised: 43 39 39;      /* #2B2727 */
+    --c-ink-border: 58 53 53;      /* #3A3535 */
+
+    --c-parchment: 245 240 232;    /* ivory text on charcoal */
+    --c-mist: 192 183 178;
+    --c-faint: 154 144 140;
+
+    /* Burgundy is too dark to read on charcoal, so the accent steps up to
+       wine here and keeps burgundy only for borders and washes. */
+    --c-amber: 154 83 99;          /* #9A5363 */
+    --c-amber-bright: 200 140 152; /* #C88C98 */
+    --c-amber-deep: 138 69 87;     /* #8A4557 - borders stay visible here */
+    --c-amber-glow: 154 83 99;
+    --c-lavender: 168 126 138;
+    --c-lavender-bright: 195 160 170;
+    --c-lavender-deep: 107 60 72;
+    --c-on-accent: 245 240 232;
+    /* Hover DEEPENS on charcoal. Lightening it would drop the ivory label on
+       top below AA - #C88C98 with ivory type is 2.4:1. */
+    --c-btn-hover: 126 58 76;      /* #7E3A4C */
+
+    /* The same hues, lifted so they carry on a dark ground. */
+    --c-sage: 143 163 145;
+    --c-rust: 200 133 133;
+    --c-ochre: 196 161 115;
+
+    --shadow-lift: 0 18px 48px -20px rgba(0, 0, 0, 0.85);
+    --shadow-accent: 0 0 40px -8px rgba(154, 83, 99, 0.22);
+    --shadow-inset: inset 0 1px 0 0 rgba(245, 240, 232, 0.05);
+    --card-sheen: linear-gradient(145deg, rgba(245, 240, 232, 0.045), transparent 55%);
+    --shimmer: rgba(245, 240, 232, 0.055);
+  }
+
+  /*
+   * The accent cannot be one colour on charcoal.
+   *
+   * As a FILL it has to stay dark enough to carry ivory text (#9A5363 with
+   * ivory is 4.9:1). As TEXT on charcoal that same #9A5363 is only 3.3:1. No
+   * single value satisfies both - the arithmetic rules it out - so the fill
+   * keeps `--c-amber` and accent text steps up to the lighter wine. On ivory
+   * no such conflict exists: burgundy is 9.5:1 either way, so this is scoped
+   * to `.on-dark` and nothing else changes.
+   */
+  .on-dark .text-amber {
+    color: rgb(var(--c-amber-bright));
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-ink text-parchment font-sans;
+    /* Optical sizing and kerning matter for Playfair at display sizes. */
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    text-rendering: optimizeLegibility;
+  }
+
+  /*
+   * Focus rings are burgundy rather than the browser default blue, which would
+   * be the only saturated blue in the entire product. Visible only for
+   * keyboard users, so a mouse click does not leave a ring behind.
+   *
+   * These read the variables directly: `theme()` would emit the token's raw
+   * value, `<alpha-value>` placeholder and all, which is not valid CSS outside
+   * a generated utility.
+   */
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-amber));
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: rgb(var(--c-amber));
+    color: rgb(var(--c-on-accent));
+  }
+
+  /* Scrollbar tuned to the palette; a default scrollbar is the kind of detail
+     that makes an interface feel unfinished. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--c-ink-border)) transparent;
+  }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--c-ink-border));
+    border-radius: 6px;
+    border: 2px solid rgb(var(--c-ink));
+  }
+  ::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-faint)); }
+
+  /* Autofill: Chrome forces a pale yellow field, which fights the parchment
+     forms. The long inset shadow is the only reliable way to override it. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: rgb(var(--c-parchment));
+    -webkit-box-shadow: 0 0 0 1000px rgb(var(--c-ink-card)) inset;
+    caret-color: rgb(var(--c-parchment));
+    transition: background-color 9999s ease-out 0s;
+  }
+}
+
+/* ===================================================================
+   Components
+   =================================================================== */
+@layer components {
+  /* ---- Cinematic scaffolding ---- */
+
+  /* Every video layer in the intro sits in this stacking context. */
+  .scene-layer {
+    @apply absolute inset-0 overflow-hidden;
+    /* Promote to its own compositor layer: transform/opacity animations on
+       video are only smooth when the browser is not repainting each frame. */
+    will-change: transform, opacity, filter;
+    backface-visibility: hidden;
+  }
+
+  .scene-video {
+    @apply absolute inset-0 h-full w-full object-cover;
+    /* object-cover keeps the composition filling the frame at any aspect ratio,
+       which is what stops the footage letterboxing on mobile. */
+    /* Colour only, exposure unchanged (measured within ~1/255 luma): pulls the
+       clips' red/orange/gold toward walnut brown and cream. Lives on the video
+       element because the layer's inline style owns `filter` for blur. */
+    filter: saturate(0.65) sepia(0.25);
+  }
+
+  /* Vignette + warm wash, applied to every scene so several clips of slightly
+     different grades read as one continuous world. */
+  .scene-grade {
+    @apply pointer-events-none absolute inset-0;
+    background-image: theme('backgroundImage.vignette'),
+                      theme('backgroundImage.amber-wash');
+  }
+
+  /* Intro scenes only (.scene-layer exists only in CinematicScene): the same
+     vignette and wash, in espresso brown. Same alphas, exposure unchanged. */
+  .scene-layer > .scene-grade {
+    background-image:
+      radial-gradient(ellipse at center, transparent 28%, rgba(8,5,3,0.55) 72%, rgba(8,5,3,0.94) 100%),
+      linear-gradient(to bottom, rgba(92,64,51,0.07), transparent 45%, rgba(8,5,3,0.5));
+  }
+
+  /* A readability scrim placed only behind text, not over the whole frame, so
+     the footage stays visible where nothing is written. Always dark: it only
+     ever sits over footage. */
+  .text-scrim {
+    @apply pointer-events-none absolute inset-0;
+    background: radial-gradient(
+      ellipse 65% 48% at center,
+      rgba(7, 6, 5, 0.72) 0%,
+      rgba(7, 6, 5, 0.42) 45%,
+      transparent 78%
+    );
+  }
+
+  /* ---- Typography ---- */
+
+  .brand-mark {
+    @apply font-display font-medium uppercase;
+    letter-spacing: theme('letterSpacing.brand');
+  }
+
+  .eyebrow {
+    @apply font-sans text-[0.7rem] font-medium uppercase text-mist;
+    letter-spacing: theme('letterSpacing.label');
+  }
+
+  .quote-line {
+    @apply font-display italic text-parchment;
+    /* Long-form serif needs a looser measure and generous leading to read as
+       literary rather than as a UI string. */
+    line-height: 1.35;
+    text-wrap: balance;
+    text-shadow: 0 2px 30px rgba(7, 6, 5, 0.9);
+  }
+
+  /* ---- Surfaces ---- */
+
+  .card {
+    @apply rounded-xl border border-ink-border bg-ink-card shadow-lift;
+    background-image: theme('backgroundImage.card-sheen');
+  }
+
+  .card-hover {
+    @apply transition-all duration-400 ease-cinematic
+           hover:border-amber-deep/45 hover:shadow-amber-glow;
+  }
+
+  /* ---- Controls ---- */
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5
+           font-sans text-sm font-medium transition-all duration-400
+           ease-cinematic disabled:cursor-not-allowed disabled:opacity-45;
+  }
+
+  /* Burgundy with ivory type. `on-accent` rather than a surface token: the
+     type here sits on the accent, so it must not flip with the section. */
+  .btn-primary {
+    @apply btn bg-amber text-on-accent hover:shadow-amber-glow active:scale-[0.98];
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: rgb(var(--c-btn-hover));
+  }
+
+  .btn-secondary {
+    @apply btn border border-ink-border bg-ink-card text-parchment
+           hover:border-amber-deep/55 hover:bg-ink-raised hover:text-amber;
+  }
+
+  .btn-ghost {
+    @apply btn text-mist hover:bg-ink-raised hover:text-parchment;
+  }
+
+  .btn-danger {
+    @apply btn border border-rust/40 bg-rust/10 text-rust hover:bg-rust/20;
+  }
+
+  .field-label {
+    @apply mb-2 block font-sans text-xs font-medium uppercase text-mist;
+    letter-spacing: theme('letterSpacing.label');
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-ink-border bg-ink-card px-4 py-3
+           font-sans text-[0.95rem] text-parchment placeholder-faint
+           transition-all duration-400 ease-cinematic
+           focus:border-amber focus:outline-none;
+  }
+  /* An unmistakable focus state, in the accent rather than the browser blue. */
+  .field:focus {
+    box-shadow: 0 0 0 3px rgb(var(--c-amber) / 0.15);
+  }
+
+  .field-error {
+    @apply border-rust/60 focus:border-rust;
+  }
+
+  /* ---- Data display ---- */
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1
+           font-sans text-[0.7rem] font-medium uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .table-shell {
+    @apply w-full overflow-hidden rounded-xl border border-ink-border bg-ink-card;
+  }
+
+  .th {
+    @apply bg-ink-soft/60 px-4 py-3 text-left font-sans text-[0.7rem]
+           font-semibold uppercase text-mist;
+    letter-spacing: theme('letterSpacing.label');
+  }
+
+  .td {
+    @apply border-t border-ink-border/60 px-4 py-3.5 font-sans text-sm
+           text-parchment/90;
+  }
+
+  /* Skeleton shimmer for loading states. */
+  .skeleton {
+    @apply relative overflow-hidden rounded bg-ink-raised;
+  }
+  .skeleton::after {
+    @apply absolute inset-0 animate-shimmer;
+    content: '';
+    background: linear-gradient(90deg, transparent, var(--shimmer), transparent);
+    transform: translateX(-100%);
+  }
+}
+
+/* ===================================================================
+   Utilities
+   =================================================================== */
+@layer utilities {
+  /* Horizontal rule that fades at both ends - used between sections so the
+     divider does not read as a hard UI line. */
+  .rule-fade {
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgb(var(--c-ink-border)),
+      transparent
+    );
+  }
+
+  .text-gradient-amber {
+    background: linear-gradient(
+      100deg,
+      rgb(var(--c-amber)),
+      rgb(var(--c-amber-bright)) 55%,
+      rgb(var(--c-lavender))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* GPU hint for elements we animate during the intro. */
+  .gpu {
+    transform: translateZ(0);
+    will-change: transform, opacity;
+  }
+}
+
+/* ===================================================================
+   Reduced motion
+   ===================================================================
+   Honoured globally rather than per component. The cinematic intro also
+   branches on this in JavaScript (see useReducedMotion) so it can shorten the
+   sequence rather than merely freeze it - a frozen 40-second intro would be
+   worse for the user than a brief one.
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Stop the slow camera push on video layers entirely. */
+  .scene-layer,
+  .scene-video {
+    animation: none !important;
+    transform: none !important;
+  }
+}

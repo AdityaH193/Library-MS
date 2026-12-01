@@ -1,0 +1,21 @@
+# Maven build output
+target/
+
+# Environment files - these hold real credentials and must never be committed
+.env
+*.env
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+*.log
